@@ -1,0 +1,100 @@
+<div class="ramadan-container pointer-events-none fixed top-0 left-0 w-full h-full z-[100] overflow-hidden">
+
+    <!-- Croissant de Lune (Visible devant le header) -->
+    <div class="moon-container absolute top-4 right-[5%] w-24 h-24 md:w-32 md:h-32 animate-float">
+        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_20px_rgba(252,211,77,0.6)]">
+            <path d="M70 20 A 40 40 0 1 0 70 80 A 30 30 0 1 1 70 20" fill="url(#moonGradient)" stroke="#F59E0B"
+                stroke-width="1" />
+            <defs>
+                <linearGradient id="moonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FEF3C7;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#FCD34D;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+        </svg>
+        <!-- Lueur interne -->
+        <div
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full bg-yellow-100 rounded-full blur-2xl opacity-20">
+        </div>
+    </div>
+
+    <!-- Étoiles Filantes -->
+    <div class="falling-star absolute top-[-20px] left-[20%] w-0.5 h-16 bg-gradient-to-b from-transparent to-white opacity-0 animate-falling-star"
+        style="animation-delay: 2s;"></div>
+    <div class="falling-star absolute top-[-20px] left-[40%] w-0.5 h-24 bg-gradient-to-b from-transparent to-yellow-200 opacity-0 animate-falling-star"
+        style="animation-delay: 5s;"></div>
+    <div class="falling-star absolute top-[-20px] left-[70%] w-0.5 h-20 bg-gradient-to-b from-transparent to-white opacity-0 animate-falling-star"
+        style="animation-delay: 8s;"></div>
+    <div class="falling-star absolute top-[-20px] left-[85%] w-1 h-32 bg-gradient-to-b from-transparent to-yellow-100 opacity-0 animate-falling-star"
+        style="animation-delay: 15s;"></div>
+
+
+
+    <!-- Texte Ramadan Moubarak Animé (Ultra Visible) -->
+    <div
+        class="absolute top-[120px] left-1/2 transform -translate-x-1/2 text-center z-[9999] animate-fade-in-up pointer-events-none w-full">
+        <div
+            class="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-300 drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)] filter text-shadow-gold font-serif tracking-wide">
+            Ramadan Moubarak
+        </div>
+        <div class="text-2xl md:text-4xl text-yellow-100 mt-2 font-arabic drop-shadow-md opacity-90">
+            رمضان مبارك
+        </div>
+    </div>
+
+    <!-- Lanterne 1 (Grande, Gauche) -->
+    <div class="lantern-container absolute top-0 left-[10%] w-24 md:w-32 animate-swing-slow origin-top">
+        <div class="rope h-32 w-0.5 bg-gradient-to-b from-yellow-600 to-yellow-400 mx-auto"></div>
+        <svg viewBox="0 0 100 140" class="w-full h-full drop-shadow-[0_0_15px_rgba(252,211,77,0.5)]">
+            <!-- Corps de la lanterne -->
+            <path d="M50 0 L20 20 L20 80 L50 100 L80 80 L80 20 Z" fill="url(#goldGradient)" stroke="#B45309"
+                stroke-width="2" />
+            <!-- Vitres -->
+            <path d="M50 25 L30 35 L30 75 L50 90 L70 75 L70 35 Z" fill="rgba(255, 255, 255, 0.3)" />
+            <!-- Motif Croissant -->
+            <path d="M45 50 A 10 10 0 1 0 55 60" stroke="#FCD34D" stroke-width="2" fill="none" />
+
+            <defs>
+                <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FCD34D;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#F59E0B;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+        </svg>
+        <!-- Lueur interne -->
+        <div
+            class="absolute top-[40%] left-[30%] w-[40%] h-[30%] bg-yellow-200 rounded-full blur-xl opacity-60 animate-pulse">
+        </div>
+    </div>
+
+    <!-- Lanterne 2 (Petite, Droite) -->
+    <div class="lantern-container absolute top-0 right-[20%] w-16 md:w-20 animate-swing-fast origin-top"
+        style="animation-delay: -1s;">
+        <div class="rope h-48 w-0.5 bg-gradient-to-b from-yellow-600 to-yellow-400 mx-auto"></div>
+        <svg viewBox="0 0 100 140" class="w-full h-full drop-shadow-[0_0_10px_rgba(252,211,77,0.4)]">
+            <path d="M50 0 L25 15 L25 70 L50 90 L75 70 L75 15 Z" fill="url(#goldGradient2)" stroke="#B45309"
+                stroke-width="2" />
+            <path d="M50 20 L35 30 L35 65 L50 80 L65 65 L65 30 Z" fill="rgba(255, 255, 255, 0.3)" />
+            <defs>
+                <linearGradient id="goldGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#FCD34D;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#D97706;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+        </svg>
+        <div
+            class="absolute top-[40%] left-[30%] w-[40%] h-[30%] bg-yellow-200 rounded-full blur-md opacity-50 animate-pulse">
+        </div>
+    </div>
+
+    <!-- Étoile suspendue (Milieu) -->
+    <div class="star-container absolute top-0 left-[50%] w-12 md:w-16 animate-swing-medium origin-top"
+        style="animation-delay: -2.5s;">
+        <div class="rope h-24 w-0.5 bg-gray-300/50 mx-auto"></div>
+        <svg viewBox="0 0 100 100" class="w-full h-auto drop-shadow-[0_0_8px_rgba(255,255,255,0.6)]">
+            <path d="M50 0 L61 35 L98 35 L68 57 L79 91 L50 70 L21 91 L32 57 L2 35 L39 35 Z" fill="#FEF3C7"
+                stroke="#F59E0B" stroke-width="1" />
+        </svg>
+    </div>
+
+</div>

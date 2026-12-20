@@ -1,0 +1,255 @@
+<div class="min-h-screen bg-gray-50 py-8 px-4">
+  <p-toast></p-toast>
+
+  <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-8">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg">D</div>
+      <div>
+        <div class="text-xl font-bold text-gray-900">DARSI</div>
+        <div class="text-sm text-gray-500">Inscription aux cours</div>
+      </div>
+    </div>
+
+    <p-progressBar [value]="progress" [showValue]="false" styleClass="h-1 mb-6"></p-progressBar>
+
+    @if (step === 0) {
+      <div>
+        <p class="text-xs uppercase tracking-wide text-gray-400 mb-1">Étape 1</p>
+        <h2 class="text-xl font-bold text-gray-900 mb-6">Comment souhaitez-vous continuer ?</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <button type="button" (click)="chooseMode('renewal')"
+            class="border-2 border-gray-200 rounded-xl p-6 text-center hover:border-emerald-500 hover:bg-emerald-50 transition">
+            <div class="text-3xl mb-2">🔑</div>
+            <div class="font-bold text-gray-900">Déjà inscrit</div>
+            <p class="text-sm text-gray-500 mt-1">Je me connecte pour récupérer mes informations</p>
+          </button>
+          <button type="button" (click)="chooseMode('new')"
+            class="border-2 border-gray-200 rounded-xl p-6 text-center hover:border-emerald-500 hover:bg-emerald-50 transition">
+            <div class="text-3xl mb-2">✨</div>
+            <div class="font-bold text-gray-900">Nouvelle inscription</div>
+            <p class="text-sm text-gray-500 mt-1">Première inscription — je remplis le formulaire</p>
+          </button>
+        </div>
+      </div>
+    }
+
+    @if (step === 1) {
+      <div>
+        <p class="text-xs uppercase tracking-wide text-gray-400 mb-1">Connexion</p>
+        <h2 class="text-xl font-bold text-gray-900 mb-2">Connectez-vous</h2>
+        <p class="text-sm text-gray-500 mb-6">Vos informations et celles de vos enfants seront chargées automatiquement.</p>
+        <form [formGroup]="loginForm" (ngSubmit)="login()" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <input pInputText formControlName="email" class="w-full" placeholder="votre@email.fr" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
+            <input pInputText type="password" formControlName="motDePasse" class="w-full" />
+          </div>
+          @if (loginError) {
+            <p class="text-sm text-red-600">{{ loginError }}</p>
+          }
+          <div class="flex gap-3 pt-2">
+            <button type="button" (click)="back()" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600">← Retour</button>
+            <button type="submit" [disabled]="loading" class="flex-1 py-2 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700 disabled:opacity-50">
+              {{ loading ? 'Connexion…' : 'Se connecter' }}
+            </button>
+          </div>
+        </form>
+        <p class="text-sm text-gray-500 mt-4 text-center">
+          Pas encore de compte ?
+          <a routerLink="/register" class="text-emerald-600 font-medium">Créer un compte</a>
+        </p>
+      </div>
+    }
+
+    @if (step === 2) {
+      <div>
+        <p class="text-xs uppercase tracking-wide text-gray-400 mb-1">Informations</p>
+        <h2 class="text-xl font-bold text-gray-900 mb-4">{{ mode === 'renewal' ? 'Vos informations' : 'Vos coordonnées' }}</h2>
+
+        @if (mode === 'renewal' && context) {
+          <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-4 mb-4 text-sm text-emerald-800">
+            Bonjour <strong>{{ context.parent.firstName }}</strong>, vos informations ont été chargées depuis votre compte.
+          </div>
+        }
+
+        <div class="grid grid-cols-2 gap-3 mb-5">
+          <button type="button" (click)="selectType('enfant')"
+            [class]="'border-2 rounded-xl p-4 text-center ' + (type === 'enfant' ? 'border-emerald-500 bg-emerald-50' : 'border-gray-200')">
+            <div class="text-2xl">🧒</div>
+            <div class="font-semibold text-sm">Mon enfant</div>
+          </button>
+          <button type="button" (click)="selectType('adulte')"
+            [class]="'border-2 rounded-xl p-4 text-center ' + (type === 'adulte' ? 'border-emerald-500 bg-emerald-50' : 'border-gray-200')">
+            <div class="text-2xl">👤</div>
+            <div class="font-semibold text-sm">Moi-même</div>
+          </button>
+        </div>
+
+        @if (mode === 'renewal' && type === 'enfant' && context?.children?.length) {
+          <p class="text-sm font-medium text-gray-700 mb-2">Sélectionnez l'enfant à inscrire</p>
+          <div class="space-y-2 mb-4">
+            @for (child of context!.children; track child.id) {
+              <button type="button" (click)="selectChild(child.id)"
+                [class]="'w-full text-left border-2 rounded-lg p-3 ' + (selectedChildId === child.id ? 'border-emerald-500 bg-emerald-50' : 'border-gray-200')">
+                <div class="font-semibold">{{ child.firstName }} {{ child.lastName }}</div>
+                @if (child.classe) {
+                  <p class="text-xs text-gray-500">Classe actuelle : {{ child.classe.name }}</p>
+                }
+              </button>
+            }
+          </div>
+        }
+
+        @if (mode === 'new' || (mode === 'renewal' && type === 'adulte')) {
+          <form [formGroup]="profileForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Prénom *</label>
+                <input pInputText formControlName="prenom" class="w-full" [readonly]="mode === 'renewal'" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Nom *</label>
+                <input pInputText formControlName="nom" class="w-full" [readonly]="mode === 'renewal'" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Date de naissance</label>
+              <input type="date" formControlName="dateNaissance" class="w-full border border-gray-300 rounded-lg px-3 py-2" [readonly]="mode === 'renewal'" />
+            </div>
+            @if (type === 'enfant') {
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Prénom du parent *</label>
+                <input pInputText formControlName="prenomParent" class="w-full" />
+              </div>
+            }
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+              <input pInputText formControlName="email" class="w-full" [readonly]="mode === 'renewal'" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone *</label>
+              <div class="flex gap-2">
+                <select formControlName="telPrefix" class="w-28 border border-gray-300 rounded-lg px-2 py-2 text-sm">
+                  @for (p of phonePrefixes; track p.value) {
+                    <option [value]="p.value">{{ p.label }}</option>
+                  }
+                </select>
+                <input pInputText formControlName="telephone" class="flex-1" placeholder="06 12 34 56 78" [readonly]="mode === 'renewal'" />
+              </div>
+            </div>
+            @if (type === 'adulte') {
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Pays / Ville</label>
+                <input pInputText formControlName="ville" class="w-full" placeholder="Paris, France" />
+              </div>
+            }
+          </form>
+        }
+      </div>
+    }
+
+    @if (step === 3) {
+      <div>
+        <p class="text-xs uppercase tracking-wide text-gray-400 mb-1">Section</p>
+        <h2 class="text-xl font-bold text-gray-900 mb-6">Choisissez la section</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button type="button" (click)="selectMatiere('arabe'); next()"
+            class="border-2 rounded-xl p-6 text-center border-gray-200 hover:border-emerald-400">
+            <div class="text-3xl mb-2">📖</div>
+            <div class="font-bold">Section Arabe</div>
+            <p class="text-sm text-gray-500 mt-1">Lecture, écriture, expression</p>
+          </button>
+          <button type="button" (click)="selectMatiere('croyance'); next()"
+            class="border-2 rounded-xl p-6 text-center border-gray-200 hover:border-emerald-400">
+            <div class="text-3xl mb-2">🕌</div>
+            <div class="font-bold">Section Croyance</div>
+            <p class="text-sm text-gray-500 mt-1">Aqida, fondements de la foi</p>
+          </button>
+        </div>
+      </div>
+    }
+
+    @if (step === 4) {
+      <div>
+        <p class="text-xs uppercase tracking-wide text-gray-400 mb-1">Classe & créneau</p>
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Choisissez votre classe</h2>
+        @if (filteredClasses.length === 0) {
+          <p class="text-gray-500 text-sm">Aucune classe disponible pour cette section.</p>
+        }
+        <div class="space-y-3 mb-4">
+          @for (cl of filteredClasses; track cl.id) {
+            <button type="button" (click)="selectClasse(cl.id)"
+              [class]="'w-full text-left border-2 rounded-xl p-4 ' + (selectedClasseId === cl.id ? 'border-emerald-500 bg-emerald-50' : 'border-gray-200')">
+              <div class="font-bold text-gray-900">{{ cl.name }}</div>
+              @if (cl.description) {
+                <p class="text-sm text-gray-500 mt-1">{{ cl.description }}</p>
+              }
+              @if (cl.placesRestantes != null) {
+                <p class="text-xs text-emerald-600 mt-1 font-medium">{{ cl.placesRestantes }} place(s) restante(s)</p>
+              }
+            </button>
+          }
+        </div>
+        @if (selectedClasse?.schedules?.length) {
+          <p class="text-sm font-medium text-gray-700 mb-2">Créneau horaire</p>
+          <div class="flex flex-wrap gap-2">
+            @for (s of selectedClasse!.schedules!; track s.id) {
+              <button type="button" (click)="selectSchedule(s.id)"
+                [class]="'px-3 py-2 rounded-lg border text-sm ' + (selectedScheduleId === s.id ? 'bg-emerald-600 text-white border-emerald-600' : 'border-gray-300 text-gray-700')">
+                {{ s.day }} · {{ s.startHour }}–{{ s.endHour }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (step === 5) {
+      <div>
+        <p class="text-xs uppercase tracking-wide text-gray-400 mb-1">Confirmation</p>
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Vérifiez votre inscription</h2>
+        <div class="bg-gray-50 rounded-xl p-4 space-y-2 text-sm mb-4">
+          <div class="flex justify-between"><span class="text-gray-500">Inscrit(e)</span><span class="font-semibold">{{ profileForm.value.prenom }} {{ profileForm.value.nom }}</span></div>
+          <div class="flex justify-between"><span class="text-gray-500">Email</span><span class="font-semibold">{{ profileForm.value.email }}</span></div>
+          <div class="flex justify-between"><span class="text-gray-500">Téléphone</span><span class="font-semibold">{{ profileForm.value.telPrefix }} {{ profileForm.value.telephone }}</span></div>
+          <div class="flex justify-between"><span class="text-gray-500">Section</span><span class="font-semibold">{{ selectedMatiere === 'arabe' ? 'Arabe' : 'Croyance' }}</span></div>
+          <div class="flex justify-between"><span class="text-gray-500">Classe</span><span class="font-semibold">{{ selectedClasse?.name }}</span></div>
+          <div class="flex justify-between"><span class="text-gray-500">Créneau</span><span class="font-semibold">{{ selectedScheduleLabel }}</span></div>
+        </div>
+        <form [formGroup]="confirmForm">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Remarque (optionnel)</label>
+          <textarea pInputTextarea formControlName="remarque" rows="3" class="w-full" placeholder="Question ou précision…"></textarea>
+        </form>
+      </div>
+    }
+
+    @if (step === 6) {
+      <div class="text-center py-8">
+        <div class="text-5xl mb-4">✅</div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Inscription envoyée !</h2>
+        <p class="text-gray-600 mb-6">Votre demande a bien été enregistrée. Vous recevrez une confirmation par email sous 24h.</p>
+        @if (isLoggedIn) {
+          <button type="button" (click)="goToPlatform()" class="px-6 py-2 bg-emerald-600 text-white rounded-lg font-semibold">Accéder à la plateforme</button>
+        } @else {
+          <a routerLink="/" class="text-emerald-600 font-medium">Retour à l'accueil</a>
+        }
+      </div>
+    }
+
+    @if (step >= 2 && step <= 5) {
+      <div class="flex gap-3 mt-8">
+        <button type="button" (click)="back()" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600">← Retour</button>
+        @if (step < 5) {
+          <button type="button" (click)="next()" class="flex-1 py-2 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700">Continuer →</button>
+        } @else {
+          <button type="button" (click)="submit()" [disabled]="submitting" class="flex-1 py-2 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700 disabled:opacity-50">
+            {{ submitting ? 'Envoi…' : 'Envoyer mon inscription ✓' }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+</div>

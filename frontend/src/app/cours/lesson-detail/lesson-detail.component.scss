@@ -1,0 +1,162 @@
+// Styles pour le composant lesson-detail
+.video-container {
+  position: relative;
+  z-index: 1;
+
+  iframe,
+  video {
+    border: none;
+    outline: none;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Styles pour le container de carte mentale
+.mindmap-container {
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  img {
+    border: none;
+    outline: none;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.02);
+  }
+}
+
+// Contrôles vidéo avec gestion des couches
+.video-controls-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none; // Permet de cliquer à travers vers les contrôles natifs
+  
+  .video-controls {
+    pointer-events: auto; // Permet d'interagir avec les contrôles custom
+  }
+}
+
+// Styles pour le menu de vitesse
+.speed-menu {
+  animation: fadeInUp 0.2s ease-out;
+  
+  .speed-option {
+    transition: all 0.15s ease;
+    
+    &:hover {
+      transform: translateX(2px);
+    }
+    
+    &.active {
+      font-weight: 600;
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Styles pour le mode plein écran
+:host-context(.fullscreen) {
+  .video-container {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    background: #000;
+  }
+  
+  .video-controls-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    padding: 1rem;
+  }
+}
+
+// Animation pour le bouton plein écran
+.fullscreen-button {
+  transition: all 0.2s ease;
+  
+  &:hover {
+    transform: scale(1.1);
+  }
+  
+  &.active {
+    color: #10b981 !important;
+    transform: scale(1.05);
+  }
+}
+
+.video-controls {
+  .btn {
+    transition: all 0.2s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+}
+
+// Animations pour les sections
+.section-transition {
+  transition: opacity 0.3s ease-in-out;
+}
+
+// Styles pour les quiz
+.quiz-option {
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateX(5px);
+  }
+}
+
+// Styles pour les exercices
+.exercise-card {
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .video-container {
+    height: 250px;
+  }
+
+  .video-controls {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}

@@ -1,0 +1,73 @@
+@keyframes swing {
+  0% { transform: rotate(3deg); }
+  100% { transform: rotate(-3deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes falling-star {
+  0% {
+    transform: translate(0, 0) rotate(35deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(300px, 300px) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.text-shadow-gold {
+  filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.5));
+}
+
+.font-arabic {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+}
+
+.animate-swing-slow {
+  animation: swing 4s ease-in-out infinite alternate;
+}
+
+.animate-swing-medium {
+  animation: swing 3s ease-in-out infinite alternate;
+}
+
+.animate-swing-fast {
+  animation: swing 2.5s ease-in-out infinite alternate;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-falling-star {
+  animation: falling-star 3s linear infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 2s ease-out forwards;
+  animation-delay: 0.5s;
+  /* Assurer que l'élément reste centré après l'animation car le keyframe modifie le transform */
+}
+
+
+.lantern-container:hover {
+  animation-play-state: paused;
+}
